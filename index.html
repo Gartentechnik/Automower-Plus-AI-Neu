@@ -4,186 +4,145 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080e12">
+<meta name="theme-color" content="#071018">
 <title>Automower+ AI</title>
 <style>
 :root{
- --bg:#070d11;--panel:#101a20;--panel2:#17232a;
- --line:#26363b;--green:#65df78;--lime:#a7e957;
- --blue:#55b9ee;--orange:#f3a43e;--red:#ed6565;
- --white:#f2f6f3;--muted:#91a1a5;
+ --bg:#071018;--panel:#101c25;--panel2:#14232c;
+ --line:#263943;--green:#67e58a;--green2:#2eaa62;
+ --text:#edf5f5;--muted:#91a5aa;--yellow:#f3c75b;
+ --red:#ef6262;--blue:#58b9ec;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);
+body{margin:0;background:var(--bg);color:var(--text);
  font-family:Inter,Roboto,"Segoe UI",Arial,sans-serif}
-button,input{font:inherit}
-button{cursor:pointer}
+button{font:inherit;color:inherit;cursor:pointer}
 .app{max-width:1100px;margin:auto;padding-bottom:100px}
-header{height:66px;padding:10px 17px;display:flex;align-items:center;
- justify-content:space-between;background:#0a1217;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:39px;height:39px;border-radius:12px;
- background:linear-gradient(145deg,#b9ed73,#328c4c);
- display:grid;place-items:center;color:#14251a;font-size:23px}
-.brand b{font-size:17px;letter-spacing:-.5px}
-.brand small{display:block;color:var(--muted);font-size:8px;
- letter-spacing:1.6px;margin-top:3px}
-.header-right{display:flex;align-items:center;gap:10px}
-.connection{font-size:9px;color:var(--green);text-align:right}
-.connection small{display:block;color:var(--muted);margin-top:3px}
-.iconbtn{height:38px;width:38px;border:1px solid var(--line);
- border-radius:12px;background:var(--panel2);color:white;font-size:17px}
-main{padding:15px}
+header{height:76px;padding:12px 18px;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid var(--line);
+ background:#09131bf5;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:15px;
+ background:linear-gradient(145deg,#a5f36d,#38a75d);
+ display:grid;place-items:center;color:#07140b;font-size:27px}
+.brand b{font-size:19px;letter-spacing:-.5px}
+.brand small{display:block;color:var(--muted);font-size:9px;
+ letter-spacing:2px;margin-top:4px}
+.connection{text-align:right;font-size:11px;color:var(--green)}
+.connection small{display:block;color:var(--muted);margin-top:4px}
+main{padding:20px 15px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:800}
+h1{font-size:30px;margin:9px 0 4px;letter-spacing:-1px}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:20px}
+.statusbar{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:13px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;
+ padding:13px 10px;min-width:0}
+.stat .ico{color:var(--green);font-size:18px}
+.stat strong{display:block;font-size:19px;margin:8px 0 3px}
+.stat small{font-size:10px;color:var(--muted)}
+.hero{border:1px solid #345047;border-radius:23px;overflow:hidden;
+ background:radial-gradient(ellipse at 85% 50%,#17472f 0,#10251f 37%,#101b23 76%);
+ padding:17px;margin-bottom:14px;position:relative}
+.heroTop{display:flex;justify-content:space-between;align-items:center}
+.pill{font-size:10px;border-radius:30px;padding:8px 12px;
+ background:#24452f;color:#b9f5a9;letter-spacing:.5px}
+.online{font-size:12px;color:var(--green)}
+.heroMain{display:flex;align-items:center;justify-content:space-between;
+ min-height:210px;gap:8px}
+.heroText{position:relative;z-index:1}
+.heroText .eyebrow{margin-bottom:10px}
+.heroText h2{font-size:32px;margin:0 0 6px}
+.heroText p{color:#a7b9b5;font-size:13px;margin:0}
+.mowerImage{width:58%;max-width:390px;filter:drop-shadow(0 18px 17px #000b)}
+.heroBottom{border-top:1px solid #ffffff20;padding-top:15px;
+ display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.heroBottom small{display:block;color:var(--muted);font-size:10px}
+.heroBottom b{display:block;margin-top:6px;font-size:15px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+.action{border:1px solid var(--line);border-radius:14px;padding:13px 5px;
+ background:var(--panel);text-align:center;font-size:12px}
+.action span{display:block;font-size:23px;margin-bottom:6px}
+.action.start{background:linear-gradient(145deg,#167b48,#145b3b);border-color:#39b66a}
+.action.pause{background:linear-gradient(145deg,#76521b,#453218)}
+.action.park{background:linear-gradient(145deg,#174e78,#142e49)}
+.sectionTitle{display:flex;align-items:center;justify-content:space-between;
+ margin:22px 2px 10px}
+.sectionTitle h3{font-size:15px;margin:0}
+.sectionTitle small{color:var(--muted);font-size:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);
+ border-radius:17px;padding:14px;margin-bottom:10px;min-width:0}
+.card h3{font-size:13px;margin:0 0 12px}
+.card p{font-size:12px;color:var(--muted);line-height:1.5}
+.healthRing{width:82px;height:82px;border-radius:50%;
+ border:7px solid #2d9d5a;border-right-color:#1d4434;
+ display:grid;place-items:center;font-size:21px;font-weight:800;
+ box-shadow:0 0 18px #3ad77825}
+.healthRow{display:flex;align-items:center;gap:14px}
+.healthRow small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.bar{height:6px;background:#24363c;border-radius:9px;overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:9px}
+.miniMetric{font-size:23px;font-weight:750;margin:8px 0}
+.miniMetric small{font-size:11px;color:var(--muted);font-weight:400}
+.chart{height:58px;display:flex;align-items:end;gap:5px;margin-top:12px}
+.chart i{flex:1;background:linear-gradient(#69e68b,#1a754b);
+ border-radius:4px 4px 0 0;min-height:8px}
+.mapCard{padding:0;overflow:hidden}
+.mapHeader{padding:14px;display:flex;justify-content:space-between;align-items:center}
+.mapCanvas{position:relative;overflow:hidden;background:#14291e}
+.mapCanvas svg{display:block;width:100%;height:auto}
+.mapLegend{display:flex;flex-wrap:wrap;gap:12px;padding:12px;font-size:10px;color:#aabbb5}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.mapControls{position:absolute;right:10px;top:12px;display:grid;gap:7px}
+.mapControls button{width:37px;height:37px;border-radius:12px;
+ background:#07151ddd;border:1px solid #60756b;font-size:13px}
+.mapStats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:12px}
+.mapStats div{background:#0b171f;border-radius:11px;padding:10px}
+.mapStats b{font-size:15px;display:block}
+.mapStats small{font-size:9px;color:var(--muted)}
+.camera{height:150px;border-radius:12px;overflow:hidden;position:relative;
+ background:linear-gradient(140deg,#1d5037,#12291f 55%,#263d2b);
+ display:grid;place-items:center;text-align:center}
+.camera .lens{font-size:35px}
+.camera span{display:block;font-size:10px;color:#b4d4bd;margin-top:8px}
+.liveTag{position:absolute;left:10px;top:10px;background:#176b3e;
+ border-radius:6px;padding:5px 8px;font-size:9px}
+.aiMessage{background:#172a2c;border:1px solid #315148;border-radius:13px;
+ padding:12px;font-size:12px;line-height:1.6}
+.aiMessage b{color:var(--green)}
+.prompt{display:inline-block;border:1px solid #36534a;border-radius:20px;
+ padding:8px 10px;font-size:10px;margin:5px 3px 0 0;color:#bceacb}
+.chatInput{display:flex;gap:7px;margin-top:10px}
+.chatInput input{min-width:0;flex:1;background:#0b171f;border:1px solid var(--line);
+ border-radius:12px;padding:12px;color:white}
+.chatInput button{border:0;background:#48c879;border-radius:12px;padding:0 16px;color:#062010}
 .page{display:none}.page.active{display:block}
-.kicker{font-size:9px;letter-spacing:1.8px;color:var(--green);font-weight:800}
-h1{font-size:26px;letter-spacing:-.8px;margin:7px 0 4px}
-.subtitle{color:var(--muted);font-size:11px;margin:0 0 15px}
-.card{background:linear-gradient(145deg,#142027,#0f191f);
- border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:11px}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;
- margin:19px 1px 9px}
-.sectionhead b{font-size:13px}
-.sectionhead button{background:none;border:0;color:var(--green);font-size:9px}
-.statusbar{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}
-.status{background:var(--panel);border:1px solid var(--line);
- border-radius:11px;padding:9px 8px;min-width:0}
-.status .ico{color:var(--green);font-size:15px;margin-bottom:5px}
-.status strong{font-size:12px;display:block}
-.status small{font-size:8px;color:var(--muted);display:block;margin-top:4px}
-.status:first-child{grid-column:span 4;display:flex;align-items:center;gap:10px}
-.status:first-child .ico{font-size:23px;margin:0}
-.status:first-child small{margin-top:3px}
-.hero{position:relative;overflow:hidden;border-radius:18px;
- border:1px solid #33483a;
- background:radial-gradient(ellipse at 70% 65%,#23462c 0%,#14231c 40%,#101a20 78%);
- min-height:300px;padding:13px;margin-bottom:10px}
-.hero:before{content:"";position:absolute;width:270px;height:270px;
- border:1px solid #8ce87927;border-radius:50%;right:-65px;top:-85px;
- box-shadow:0 0 0 18px #8ce87908,0 0 0 38px #8ce87905}
-.hero-head{display:flex;justify-content:space-between;align-items:center;
- position:relative;z-index:2}
-.live{display:flex;align-items:center;gap:7px;color:var(--green);
- font-size:10px;font-weight:800}
-.dot{width:7px;height:7px;background:var(--green);border-radius:50%;
- box-shadow:0 0 9px var(--green)}
-.demo{font-size:8px;background:#34482c;color:#c9f49e;padding:7px 10px;border-radius:20px}
-.hero-body{display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;
- min-height:205px;position:relative;z-index:1}
-.hero-copy h2{font-size:25px;margin:8px 0 4px}
-.hero-copy p{font-size:10px;color:#aabbb0;margin:0}
-.hero-copy .model{font-size:9px;color:#9eaaa5;margin-top:5px}
-.mower-photo{width:100%;height:190px;object-fit:contain;
- filter:drop-shadow(0 16px 13px #000b);mix-blend-mode:screen}
-.hero-foot{display:flex;justify-content:space-between;gap:7px;
- border-top:1px solid #ffffff19;padding-top:10px;position:relative;z-index:2}
-.hero-foot small{font-size:8px;color:var(--muted)}
-.hero-foot strong{display:block;font-size:12px;margin-top:4px}
-.green{color:var(--green)}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}
-.metric{background:var(--panel);border:1px solid var(--line);
- border-radius:12px;padding:10px 8px;min-width:0}
-.metric .mi{font-size:15px;color:var(--green);margin-bottom:7px}
-.metric small{font-size:8px;color:var(--muted);display:block}
-.metric strong{display:block;font-size:14px;margin-top:5px}
-.metric em{font-size:8px;color:var(--muted);font-style:normal}
-.health{display:grid;grid-template-columns:85px 1fr;gap:12px;align-items:center}
-.gauge{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;
- background:conic-gradient(var(--green) 0 97%,#33423b 97% 100%)}
-.gauge:after{content:"97%";width:64px;height:64px;border-radius:50%;
- background:#132019;display:grid;place-items:center;font-size:18px;font-weight:800}
-.health h3{color:var(--green);font-size:13px;margin:0 0 5px}
-.health p{font-size:9px;color:var(--muted);margin:0 0 8px;line-height:1.5}
-.health-icons{display:flex;gap:12px;flex-wrap:wrap}
-.health-icons span{font-size:8px;color:#b5c5bb}
-.health-icons b{display:block;color:var(--green);font-size:14px;margin-bottom:3px}
-.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
-.control{border:1px solid var(--line);border-radius:11px;padding:12px 4px;
- background:#1b292e;color:white;font-size:9px;font-weight:800}
-.control .ci{display:block;font-size:18px;margin-bottom:5px}
-.start{background:linear-gradient(145deg,#3cae4e,#1b6b32);border-color:#4bc45d}
-.pause{background:linear-gradient(145deg,#c77b1c,#8b4e0e);border-color:#e9a43c}
-.park{background:linear-gradient(145deg,#315da6,#1c3e75);border-color:#5188d0}
-.map-image{height:310px;position:relative;overflow:hidden;border-radius:13px;
- background:#1c3928}
-.map-image img{width:100%;height:100%;object-fit:cover;filter:brightness(.65) saturate(1.1)}
-.map-image:after{content:"";position:absolute;inset:0;
- background:linear-gradient(0deg,#07110dd9,transparent 65%)}
-.map-svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.map-tag{position:absolute;z-index:2;top:10px;left:10px;
- background:#08120de0;border:1px solid #ffffff25;border-radius:9px;
- padding:8px;font-size:9px;line-height:1.6}
-.map-tools{position:absolute;right:9px;top:9px;z-index:3;display:grid;gap:6px}
-.map-tools button{border:1px solid #ffffff35;background:#08120de8;color:white;
- width:32px;height:32px;border-radius:10px;font-size:11px}
-.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
-.legend span{font-size:8px;color:var(--muted)}
-.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;
- background:var(--green);margin-right:4px}
-.legend span:nth-child(2) i{background:#e8c35c}
-.legend span:nth-child(3) i{background:var(--red)}
-.legend span:nth-child(4) i{background:var(--blue)}
-.map-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
-.map-stats div{background:#1b292c;padding:10px;border-radius:10px}
-.map-stats strong{display:block;font-size:13px}
-.map-stats small{font-size:8px;color:var(--muted)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.health-list .row,.settings-list .row{display:flex;justify-content:space-between;
- align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:8px}
-.health-list .row:last-child,.settings-list .row:last-child{border:0}
-.health-list b,.settings-list b{font-size:10px}
-.health-list small,.settings-list small{display:block;color:var(--muted);font-size:8px;margin-top:4px}
-.good{color:var(--green);font-size:9px}
-.photo-panel{height:170px;border-radius:12px;overflow:hidden;position:relative}
-.photo-panel img{width:100%;height:100%;object-fit:cover;filter:brightness(.75)}
-.photo-panel span{position:absolute;bottom:10px;left:11px;
- background:#08120de0;padding:7px 10px;border-radius:8px;font-size:9px}
-.chat{display:flex;flex-direction:column;gap:8px;max-height:350px;overflow:auto}
-.bubble{padding:11px;background:#22342b;border-radius:12px;
- font-size:10px;line-height:1.6;max-width:90%}
-.bubble.user{align-self:flex-end;background:#315a36}
-.chat-input{display:flex;gap:7px;margin-top:11px}
-.chat-input input,.field{min-width:0;width:100%;padding:11px;
- background:#0b1418;border:1px solid var(--line);border-radius:10px;color:white}
-.chat-input button,.save{border:0;border-radius:10px;background:var(--green);
- color:#102014;padding:0 13px;font-weight:800}
-.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
-.quick button{background:#243a2d;border:1px solid #3b5741;color:#c7f5a1;
- padding:7px 9px;border-radius:18px;font-size:8px}
-.notice{font-size:8px;color:var(--muted);line-height:1.6;margin-top:9px}
-.camera-box{height:180px;border:1px solid var(--line);border-radius:12px;
- display:grid;place-items:center;background:linear-gradient(145deg,#172e25,#10191b)}
-.camera-box b{font-size:30px;color:var(--green)}
-.field-label{display:block;color:var(--muted);font-size:9px;margin:13px 0 5px}
-.save{padding:12px;width:100%;margin-top:13px}
-.chart{height:85px;width:100%;margin-top:8px}
-.chart svg{width:100%;height:100%}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);
- width:min(1100px,100%);display:grid;grid-template-columns:repeat(5,1fr);
- background:#091116f5;border-top:1px solid var(--line);
- padding:8px 5px max(11px,env(safe-area-inset-bottom));z-index:10;
- backdrop-filter:blur(16px)}
-nav button{background:none;border:0;color:#829297;font-size:8px;padding:5px 0}
-nav .ni{display:block;font-size:19px;margin-bottom:4px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;
+ background:#08131bf5;border-top:1px solid #2a3a43;
+ display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:#82959a;font-size:10px;min-width:55px}
+nav button span{display:block;font-size:21px;margin-bottom:4px}
 nav button.active{color:var(--green)}
-.toast{display:none;position:fixed;bottom:92px;left:50%;transform:translateX(-50%);
- background:#25392b;color:#e5f7df;border:1px solid #557548;
- border-radius:12px;padding:11px 15px;font-size:10px;z-index:20}
+nav button.active span{filter:drop-shadow(0 0 6px #62e68a)}
+.zoneBtn{border:1px solid var(--line);background:#15242b;padding:9px 12px;
+ border-radius:10px;font-size:11px;margin:3px}
+.zoneBtn.active{border-color:var(--green);color:var(--green)}
+.setting{display:flex;justify-content:space-between;align-items:center;
+ padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
+.setting small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+input[type=text],input[type=number]{background:#0b171f;color:white;
+ border:1px solid var(--line);border-radius:9px;padding:9px;width:130px}
+.notice{color:#aab9bc;font-size:10px;line-height:1.5;margin:12px 0}
 @media(min-width:700px){
- main{padding:22px}
- .hero{min-height:360px}.hero-body{min-height:250px}
- .mower-photo{height:245px}
- .map-image{height:460px}
- .desktop-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+ main{padding:28px}.heroMain{min-height:270px}
+ .dashboardGrid{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
+ .mapCanvas svg{max-height:560px}
 }
-@media(max-width:420px){
- main{padding:11px}
- .hero{min-height:285px;padding:11px}
- .hero-body{min-height:190px;grid-template-columns:.75fr 1.25fr}
- .mower-photo{height:175px}
- .metrics{gap:5px}
- .metric{padding:9px 6px}
- .metric strong{font-size:12px}
- .map-image{height:270px}
+@media(max-width:390px){
+ .statusbar{gap:6px}.stat{padding:10px 7px}
+ .stat strong{font-size:16px}.hero{padding:13px}
+ .heroMain{min-height:175px}.heroText h2{font-size:26px}
+ .heroBottom b{font-size:12px}
 }
 </style>
 </head>
@@ -193,333 +152,379 @@ nav button.active{color:var(--green)}
  <div class="brand">
   <div class="logo">✳</div>
   <div><b>Automower+ <span style="color:var(--green)">AI</span></b>
-  <small>SMART GARDEN TECHNOLOGY</small></div>
+   <small>DIGITAL GARDEN TECHNOLOGY</small></div>
  </div>
- <div class="header-right">
-  <div class="connection">● VORSCHAU<small>Gerät nicht verbunden</small></div>
-  <button class="iconbtn" onclick="showPage('settings')">⚙</button>
- </div>
+ <div class="connection">● VORSCHAU<small>Gerät nicht verbunden</small></div>
 </header>
 
 <main>
 <section class="page active" id="dashboard">
- <div class="kicker">DEIN GARTEN · DEIN AUTOMOWER</div>
- <h1>Guten Tag!</h1>
- <p class="subtitle">Dein intelligenter Gartenassistent.</p>
+ <div class="eyebrow">DEIN GARTEN · DEIN AUTOMOWER</div>
+ <h1 id="greeting">Guten Tag!</h1>
+ <div class="subtitle">Dein intelligenter Gartenassistent.</div>
 
  <div class="statusbar">
-  <div class="status"><div class="ico">◉</div><div><strong id="topName">Rocky</strong><small>● Bereit · Demo</small></div></div>
-  <div class="status"><div class="ico">▣</div><strong>86 %</strong><small>Akku · Demo</small></div>
-  <div class="status"><div class="ico">⌖</div><strong>GPS</strong><small>Nicht verbunden</small></div>
-  <div class="status"><div class="ico">⌁</div><strong>WLAN</strong><small>Nicht verbunden</small></div>
-  <div class="status"><div class="ico">☼</div><strong>18 °C</strong><small>Beispielwert</small></div>
+  <div class="stat"><div class="ico">▣</div><strong>86 %</strong><small>Akku · Demo</small></div>
+  <div class="stat"><div class="ico">⌖</div><strong>GPS</strong><small>Nicht verbunden</small></div>
+  <div class="stat"><div class="ico">⌁</div><strong>WLAN</strong><small>Nicht verbunden</small></div>
+  <div class="stat"><div class="ico">☼</div><strong>18 °C</strong><small>Beispielwert</small></div>
  </div>
 
  <div class="hero">
-  <div class="hero-head">
-   <div class="live"><i class="dot"></i><span id="mowerStatus">MÄHBEREIT</span></div>
-   <span class="demo">DEMO-DATEN</span>
-  </div>
-  <div class="hero-body">
-   <div class="hero-copy">
-    <div class="kicker">AUTOMOWER</div>
+  <div class="heroTop"><span class="online">● MÄHBEREIT</span><span class="pill">DEMO-DATEN</span></div>
+  <div class="heroMain">
+   <div class="heroText">
+    <div class="eyebrow">AUTOMOWER</div>
     <h2 id="heroName">Rocky</h2>
     <p>Intelligente Rasenpflege</p>
-    <div class="model">Husqvarna · Automower</div>
+    <p style="margin-top:8px">Husqvarna · Automower</p>
    </div>
-   <img class="mower-photo"
-    src="https://www.husqvarna.com/-/images/aprimo/husqvarna/robotic-mowers/photos/studio/v/vg/vg-821274.webp?format=WEBP_LANDSCAPE_CONTAIN_MD&v=1afb68a6e00e823d"
-    alt="Husqvarna Automower Produktansicht">
+   <svg class="mowerImage" viewBox="0 0 420 250" role="img" aria-label="Illustration eines Automowers">
+    <defs>
+     <linearGradient id="bodyM" x2="0.2" y2="1">
+      <stop stop-color="#777f80"/><stop offset=".35" stop-color="#333b3d"/>
+      <stop offset="1" stop-color="#111719"/>
+     </linearGradient>
+     <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#202b2c"/><stop offset="1" stop-color="#070d0e"/>
+     </linearGradient>
+     <filter id="glow"><feGaussianBlur stdDeviation="7"/></filter>
+    </defs>
+    <ellipse cx="215" cy="215" rx="170" ry="15" fill="#000" opacity=".55"/>
+    <ellipse cx="215" cy="205" rx="150" ry="8" fill="#55df79" opacity=".5" filter="url(#glow)"/>
+    <path d="M75 143 L104 83 Q116 48 165 38 L284 40 Q331 47 350 96 L372 152 Q375 181 344 195 L101 195 Q60 183 75 143Z" fill="url(#bodyM)" stroke="#87908e" stroke-width="3"/>
+    <path d="M124 92 Q139 58 176 55 L277 57 Q311 65 329 106 L295 127 L143 127Z" fill="#252d2f" stroke="#7d8985" stroke-width="3"/>
+    <path d="M161 92 L181 68 L272 69 L301 100 L284 113 L154 113Z" fill="url(#glass)" stroke="#8e9993" stroke-width="2"/>
+    <path d="M100 145 L135 134 L145 148 L103 161Z M329 134 L358 145 L361 160 L324 151Z" fill="#a2ed59"/>
+    <path d="M112 175 L323 175" stroke="#929b96" stroke-width="3" opacity=".4"/>
+    <circle cx="217" cy="164" r="10" fill="#9cf15c"/>
+    <path d="M90 164 L79 190 L114 191 L120 169 M336 168 L343 191 L377 190 L360 161" fill="#171e20" stroke="#7e8984" stroke-width="5"/>
+    <path d="M160 137 L277 137" stroke="#aab3ae" stroke-width="2" opacity=".35"/>
+   </svg>
   </div>
-  <div class="hero-foot">
-   <div><small>AKKUSTAND</small><strong class="green">86 % · DEMO</strong></div>
-   <div><small>MÄHZEIT</small><strong>01:34 h · DEMO</strong></div>
-   <div><small>VERBINDUNG</small><strong>Offen</strong></div>
+  <div class="heroBottom">
+   <div><small>AKKUSTAND</small><b style="color:var(--green)">86 % · DEMO</b></div>
+   <div><small>MÄHZEIT</small><b>01:34 h · DEMO</b></div>
+   <div><small>VERBINDUNG</small><b>Offen</b></div>
   </div>
  </div>
 
- <div class="metrics">
-  <div class="metric"><div class="mi">◷</div><small>GEMÄHT SEIT</small><strong>01:34 h</strong><em>Demo</em></div>
-  <div class="metric"><div class="mi">⌖</div><small>POSITION</small><strong>Garten Nord</strong><em>Demo</em></div>
-  <div class="metric"><div class="mi">☁</div><small>WETTER</small><strong>18 °C</strong><em>Beispiel</em></div>
-  <div class="metric"><div class="mi">▦</div><small>NÄCHSTER START</small><strong>Offen</strong><em>Kein Zeitplan</em></div>
+ <div class="actions">
+  <button class="action start" onclick="mowerAction('Start')"><span>▶</span>START</button>
+  <button class="action pause" onclick="mowerAction('Pause')"><span>Ⅱ</span>PAUSE</button>
+  <button class="action park" onclick="mowerAction('Ladestation')"><span>⌂</span>PARKEN</button>
  </div>
 
- <div class="card health">
-  <div class="gauge"></div>
-  <div><h3>Alles in Ordnung</h3>
-   <p>Beispiel-Gesundheitsindex. Noch keine Gerätediagnose verfügbar.</p>
-   <div class="health-icons">
-    <span><b>▣</b>Akku</span><span><b>⚙</b>Motor</span>
-    <span><b>⌖</b>GPS</span><span><b>◷</b>Wartung</span>
+ <div class="sectionTitle"><h3>GARTENÜBERSICHT</h3><small>BEISPIELWERTE</small></div>
+ <div class="grid2">
+  <div class="card">
+   <h3>♥ Rasengesundheit</h3>
+   <div class="healthRow"><div class="healthRing">96%</div>
+    <div><b style="color:var(--green)">Sehr gut</b><small>Dichte · Farbe · Wachstum</small></div>
    </div>
   </div>
- </div>
-
- <div class="controls">
-  <button class="control start" onclick="mowerAction('start')"><span class="ci">▶</span>START</button>
-  <button class="control pause" onclick="mowerAction('pause')"><span class="ci">Ⅱ</span>PAUSE</button>
-  <button class="control park" onclick="mowerAction('park')"><span class="ci">⌂</span>PARKEN</button>
- </div>
-
- <div class="sectionhead"><b>Heutige Statistiken</b><button onclick="showPage('history')">HISTORIE →</button></div>
- <div class="card">
-  <div class="metrics">
-   <div class="metric"><div class="mi">▧</div><small>GEMÄHTE FLÄCHE</small><strong>624 m²</strong><em>Demo</em></div>
-   <div class="metric"><div class="mi">⌁</div><small>STRECKE</small><strong>5,2 km</strong><em>Demo</em></div>
-   <div class="metric"><div class="mi">ϟ</div><small>ENERGIE</small><strong>0,65 kWh</strong><em>Demo</em></div>
-   <div class="metric"><div class="mi">◷</div><small>MÄHDAUER</small><strong>03:12 h</strong><em>Demo</em></div>
+  <div class="card">
+   <h3>☀ Wetter</h3><div class="miniMetric">18 °C</div>
+   <p>Beispielwetter · Keine Live-Abfrage</p>
+   <div class="bar"><i style="width:72%"></i></div>
+  </div>
+  <div class="card">
+   <h3>⚡ Energie heute</h3><div class="miniMetric">0,65 <small>kWh · Demo</small></div>
+   <div class="chart"><i style="height:25%"></i><i style="height:45%"></i><i style="height:35%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:78%"></i><i style="height:90%"></i></div>
+  </div>
+  <div class="card">
+   <h3>▤ Mähfläche heute</h3><div class="miniMetric">624 <small>m² · Demo</small></div>
+   <p>Fortschritt der Beispiel-Mähfahrt</p><div class="bar"><i style="width:72%"></i></div>
   </div>
  </div>
 
- <div class="sectionhead"><b>KI-Empfehlungen</b><button onclick="showPage('copilot')">COPILOT →</button></div>
+ <div class="sectionTitle"><h3>GARTENKARTE</h3><small>INTERAKTIVE VORSCHAU</small></div>
+ <div class="card mapCard">
+  <div class="mapHeader"><b>Dein digitaler Garten</b><span class="pill">3D-VORSCHAU</span></div>
+  <div class="mapCanvas">
+   <svg viewBox="0 0 720 510" aria-label="Illustrative Gartenkarte">
+    <defs>
+     <linearGradient id="grass" x2="1" y2="1"><stop stop-color="#244d30"/><stop offset=".5" stop-color="#347b3d"/><stop offset="1" stop-color="#193c2a"/></linearGradient>
+     <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#64747b"/><stop offset="1" stop-color="#26343b"/></linearGradient>
+     <pattern id="stripes" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)">
+      <rect width="18" height="18" fill="#39994d" opacity=".65"/>
+      <path d="M0 0V18" stroke="#9bff91" stroke-width="3" opacity=".45"/>
+     </pattern>
+     <filter id="mapGlow"><feGaussianBlur stdDeviation="5"/></filter>
+    </defs>
+    <rect width="720" height="510" fill="#183323"/>
+    <path d="M0 0H720V510H0Z" fill="url(#grass)"/>
+    <path d="M0 0H720V50H0Z" fill="#10251a"/>
+    <path d="M0 465 Q150 430 280 475 T720 455V510H0Z" fill="#12281c"/>
+    <!-- Bäume -->
+    <g fill="#102b1d" stroke="#497044" stroke-width="3">
+     <circle cx="55" cy="65" r="38"/><circle cx="135" cy="48" r="30"/>
+     <circle cx="225" cy="38" r="35"/><circle cx="340" cy="40" r="29"/>
+     <circle cx="455" cy="45" r="38"/><circle cx="570" cy="42" r="34"/>
+     <circle cx="670" cy="65" r="40"/><circle cx="50" cy="390" r="39"/>
+     <circle cx="650" cy="420" r="42"/><circle cx="590" cy="475" r="34"/>
+    </g>
+    <g fill="#315d32" opacity=".8">
+     <circle cx="55" cy="65" r="26"/><circle cx="135" cy="48" r="20"/>
+     <circle cx="225" cy="38" r="24"/><circle cx="340" cy="40" r="19"/>
+     <circle cx="455" cy="45" r="27"/><circle cx="570" cy="42" r="23"/>
+     <circle cx="670" cy="65" r="28"/>
+    </g>
+    <!-- Terrasse und Haus -->
+    <path d="M100 115 L320 85 L390 170 L160 207Z" fill="#b9b5a0" stroke="#e2dfc9" stroke-width="4"/>
+    <path d="M120 105 L260 35 L390 90 L250 170Z" fill="url(#roof)" stroke="#aebbc0" stroke-width="4"/>
+    <path d="M260 35 L390 90 L390 170 L260 112Z" fill="#303f47"/>
+    <path d="M145 103 L260 49 L370 95 L254 151Z" fill="#253b48" stroke="#8ba1a5" stroke-width="3"/>
+    <g stroke="#b3d6e5" stroke-width="2" opacity=".7">
+     <path d="M190 82L303 129M232 62L344 108M220 68L199 113M280 91L260 137M320 84L300 130"/>
+    </g>
+    <rect x="153" y="156" width="75" height="35" rx="3" fill="#b3a98e"/>
+    <path d="M150 154L190 135L234 151" fill="none" stroke="#eee2c9" stroke-width="5"/>
+    <!-- Pool -->
+    <rect x="70" y="235" width="140" height="65" rx="12" fill="#a9c5b8" stroke="#deded0" stroke-width="6"/>
+    <rect x="78" y="242" width="124" height="51" rx="8" fill="#2388a0"/>
+    <path d="M82 258Q120 246 155 258T200 258" stroke="#8ee6e8" fill="none" stroke-width="3"/>
+    <!-- Rasen und Mähflächen -->
+    <path d="M220 190 Q360 125 485 165 Q570 185 620 280 L610 420 Q450 480 300 425 Q220 385 220 190Z" fill="url(#stripes)" stroke="#8df28c" stroke-width="3"/>
+    <path d="M400 80 Q535 65 635 125 L650 205 Q560 240 475 195Z" fill="#b5a447" opacity=".75" stroke="#f2d76b" stroke-width="3"/>
+    <path d="M490 260 L635 250 L680 355 L600 395 L520 350Z" fill="#8a3836" opacity=".75" stroke="#ff6868" stroke-width="3" stroke-dasharray="9 6"/>
+    <path d="M275 200 Q355 170 420 210 T530 300 Q570 350 490 405 Q400 460 310 390 Q250 335 275 200Z" fill="none" stroke="#8dff8d" stroke-width="7" filter="url(#mapGlow)"/>
+    <path d="M275 200 Q355 170 420 210 T530 300 Q570 350 490 405 Q400 460 310 390 Q250 335 275 200Z" fill="none" stroke="#a4ff75" stroke-width="3"/>
+    <!-- Beet -->
+    <ellipse cx="430" cy="160" rx="48" ry="23" fill="#6a4b30" stroke="#c6a16c" stroke-width="3"/>
+    <g fill="#4d9b4e"><circle cx="410" cy="157" r="10"/><circle cx="432" cy="148" r="11"/><circle cx="449" cy="163" r="10"/></g>
+    <!-- Spielbereich -->
+    <path d="M545 280L620 273L638 330L575 347Z" fill="#8c633e" stroke="#d7a76a" stroke-width="4"/>
+    <path d="M560 285L585 235L610 285M585 235L625 250" stroke="#e2c18a" stroke-width="7" fill="none"/>
+    <!-- Fahrroboter -->
+    <g transform="translate(390 330) rotate(-17)">
+     <ellipse cx="0" cy="22" rx="34" ry="9" fill="#07110d" opacity=".7"/>
+     <rect x="-28" y="-13" width="56" height="30" rx="13" fill="#202a2d" stroke="#a6b0a9" stroke-width="2"/>
+     <path d="M-19 -12L-11 -24H15L23 -12Z" fill="#495657"/>
+     <circle cx="-16" cy="4" r="5" fill="#a3ef65"/><circle cx="16" cy="4" r="5" fill="#a3ef65"/>
+    </g>
+    <!-- Marker -->
+    <g font-family="Arial" font-size="18" font-weight="bold" text-anchor="middle">
+     <circle cx="600" cy="365" r="16" fill="#17232b" stroke="#ff7777" stroke-width="3"/><text x="600" y="371" fill="#fff">!</text>
+     <circle cx="545" cy="125" r="13" fill="#17232b" stroke="#f1d66a" stroke-width="3"/><text x="545" y="131" fill="#fff">✓</text>
+    </g>
+    <text x="125" y="325" fill="#d4ead5" font-size="15">HAUS & TERRASSE</text>
+    <text x="350" y="470" fill="#c6ffc5" font-size="14">MÄHFLÄCHE</text>
+    <text x="550" y="225" fill="#fff0a4" font-size="13">ZONE 2</text>
+    <text x="560" y="390" fill="#ffd1d1" font-size="13">SPERRZONE</text>
+   </svg>
+   <div class="mapControls">
+    <button onclick="mapZoom(1)">＋</button><button onclick="mapZoom(-1)">－</button>
+    <button onclick="alert('Zentrierung der Demo-Karte')">⌖</button>
+   </div>
+  </div>
+  <div class="mapLegend">
+   <span><i class="dot" style="background:#63e47b"></i>Gemäht / Fahrspur</span>
+   <span><i class="dot" style="background:#e8ce62"></i>Offene Zone</span>
+   <span><i class="dot" style="background:#ef6262"></i>Sperrzone</span>
+  </div>
+  <div class="mapStats">
+   <div><b>624 m²</b><small>Gemäht · Demo</small></div>
+   <div><b>2 h 14 min</b><small>Arbeitszeit · Demo</small></div>
+   <div><b>72 %</b><small>Fortschritt · Demo</small></div>
+  </div>
+ </div>
+ <div class="sectionTitle"><h3>KI-EMPFEHLUNG</h3><small>VORSCHAU</small></div>
  <div class="card">
-  <div class="live">✧ KI-GARTENASSISTENT</div>
-  <p style="font-size:10px;line-height:1.6;color:#c2d0c8">Wetter, Rasenwachstum und Wartung intelligent im Blick behalten.</p>
-  <button class="control start" style="width:100%" onclick="showPage('copilot')">AI COPILOT ÖFFNEN →</button>
+  <div class="aiMessage"><b>✦ Automower+ Copilot</b><br>
+   Die rechte Gartenfläche ist noch nicht vollständig gemäht.
+   Prüfe vor der nächsten Fahrt die Wetterlage und den Akkustand.
+   <p style="margin-bottom:0">Diese Empfehlung ist eine Demo und keine Live-Analyse.</p>
+  </div>
  </div>
 </section>
 
 <section class="page" id="map">
- <div class="kicker">DIGITALER ZWILLING</div>
- <h1>Dein Garten</h1>
- <p class="subtitle">3D-inspirierte Kartenansicht mit Mähzonen.</p>
- <div class="card">
-  <div class="live"><i class="dot"></i> GARTENANSICHT <span class="demo">VORSCHAU</span></div>
-  <div class="map-image" style="margin-top:10px">
-   <img src="https://cdn.pixabay.com/photo/2014/08/09/16/38/lawn-mower-414249_1280.jpg"
-    alt="Roboter auf einer grünen Rasenfläche">
-   <svg class="map-svg" viewBox="0 0 600 400" preserveAspectRatio="none">
-    <defs>
-     <filter id="glow"><feGaussianBlur stdDeviation="5" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    </defs>
-    <path d="M25 75Q180 20 330 65T570 80L560 335Q390 375 230 330T35 345Z"
-     fill="#58d86b" fill-opacity=".12" stroke="#a1ef6d" stroke-width="3" stroke-dasharray="9 5"/>
-    <path d="M45 95Q180 45 315 85T545 100L535 310Q390 345 240 310T55 320Z"
-     fill="none" stroke="#8be86d" stroke-width="2" opacity=".8"/>
-    <path d="M65 120Q180 75 300 110T520 130L510 285Q380 320 250 280T75 290Z"
-     fill="none" stroke="#8be86d" stroke-width="2" opacity=".7"/>
-    <path d="M75 145Q180 105 290 140T495 155L485 265Q365 300 260 255T95 260Z"
-     fill="none" stroke="#8be86d" stroke-width="2" opacity=".7"/>
-    <path d="M80 270Q180 210 285 240T455 230" fill="none"
-     stroke="#9dff67" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
-    <path d="M410 50L555 70L535 175L405 155Z" fill="#e7c95b"
-     fill-opacity=".2" stroke="#f3d16a" stroke-width="3" stroke-dasharray="6 5"/>
-    <path d="M420 245L535 235L550 325L435 345Z" fill="#ec6666"
-     fill-opacity=".23" stroke="#ed7777" stroke-width="3" stroke-dasharray="6 5"/>
-    <g transform="translate(280 238)">
-     <circle r="19" fill="#0c1a12" stroke="#a5f26e" stroke-width="3"/>
-     <circle r="7" fill="#a5f26e"/>
+ <div class="eyebrow">DIGITAL TWIN</div><h1>Dein Garten</h1>
+ <div class="subtitle">Interaktive Gartenkarte · Design-Vorschau</div>
+ <div class="card mapCard">
+  <div class="mapHeader"><b>3D-Gartenkarte</b><span class="pill">VORSCHAU</span></div>
+  <div class="mapCanvas">
+   <svg id="largeMap" viewBox="0 0 720 510">
+    <use href="#none"/>
+    <rect width="720" height="510" fill="#21452c"/>
+    <path d="M0 0H720V510H0Z" fill="#244d30"/>
+    <path d="M0 0H720V55H0Z" fill="#10251a"/>
+    <g fill="#15351f" stroke="#527b43" stroke-width="4">
+     <circle cx="55" cy="65" r="40"/><circle cx="135" cy="48" r="32"/><circle cx="225" cy="38" r="36"/>
+     <circle cx="455" cy="45" r="38"/><circle cx="570" cy="42" r="35"/><circle cx="670" cy="65" r="42"/>
+     <circle cx="50" cy="390" r="40"/><circle cx="650" cy="420" r="42"/>
     </g>
-    <g transform="translate(465 95)">
-     <circle r="11" fill="#e7c95b"/><path d="M-5 0H5M0-5V5" stroke="#17231a" stroke-width="2"/>
+    <path d="M100 115L320 85L390 170L160 207Z" fill="#c6c1a8"/>
+    <path d="M120 105L260 35L390 90L250 170Z" fill="#36444b" stroke="#9eafb2" stroke-width="5"/>
+    <path d="M145 103L260 49L370 95L254 151Z" fill="#274b5d" stroke="#91b4c1" stroke-width="3"/>
+    <rect x="70" y="235" width="140" height="65" rx="12" fill="#2388a0" stroke="#ddd" stroke-width="6"/>
+    <path d="M220 190Q360 125 485 165Q570 185 620 280L610 420Q450 480 300 425Q220 385 220 190Z" fill="#39894b" stroke="#a3ff8b" stroke-width="4"/>
+    <path d="M240 210Q370 150 490 190Q575 230 570 330Q540 440 380 430Q260 400 240 210Z" fill="none" stroke="#b2ff8a" stroke-width="3" stroke-dasharray="12 7"/>
+    <path d="M400 80Q535 65 635 125L650 205Q560 240 475 195Z" fill="#b5a447" stroke="#f2d76b" stroke-width="4"/>
+    <path d="M490 260L635 250L680 355L600 395L520 350Z" fill="#913d3d" stroke="#ff6868" stroke-width="4" stroke-dasharray="10 7"/>
+    <path d="M275 200Q355 170 420 210T530 300Q570 350 490 405Q400 460 310 390Q250 335 275 200Z" fill="none" stroke="#8dff8d" stroke-width="8"/>
+    <g transform="translate(390 330) rotate(-17)">
+     <rect x="-28" y="-13" width="56" height="30" rx="13" fill="#202a2d" stroke="#a6b0a9" stroke-width="2"/>
+     <circle cx="-16" cy="4" r="5" fill="#a3ef65"/><circle cx="16" cy="4" r="5" fill="#a3ef65"/>
     </g>
-    <g transform="translate(490 285)">
-     <circle r="12" fill="#e66b6b"/><path d="M-5 0H5M0-5V5" stroke="white" stroke-width="2"/>
-    </g>
+    <text x="125" y="325" fill="white" font-size="16">HAUS</text>
+    <text x="350" y="470" fill="white" font-size="15">MÄHFLÄCHE</text>
+    <text x="560" y="390" fill="white" font-size="13">SPERRZONE</text>
    </svg>
-   <div class="map-tag"><b style="color:var(--green)">● MÄHZONEN</b><br>Fläche: Demo<br>GPS: nicht verbunden</div>
-   <div class="map-tools">
-    <button onclick="toast('2D-Ansicht vorgemerkt')">2D</button>
-    <button onclick="toast('3D-Ansicht vorgemerkt')">3D</button>
-    <button onclick="toast('GPS nicht verbunden')">⌖</button>
-   </div>
   </div>
-  <div class="legend"><span><i></i>Gemäht</span><span><i></i>Offen</span><span><i></i>Sperrzone</span><span><i></i>Route</span></div>
-  <div class="map-stats">
-   <div><strong>624 m²</strong><small>Gemäht · Demo</small></div>
-   <div><strong>72 %</strong><small>Fortschritt · Demo</small></div>
-   <div><strong>2 h 14 min</strong><small>Arbeitszeit · Demo</small></div>
-  </div>
-  <p class="notice">Die Karte ist eine visuelle Vorschau. Die Mähzonen sind keine Vermessung deines Grundstücks. Eine echte Karte benötigt Grundstücksdaten und eine passende Geräteanbindung.</p>
+  <div class="mapLegend"><span>🟢 Mähfläche</span><span>🟡 Zone</span><span>🔴 Sperrzone</span></div>
  </div>
- <div class="split">
-  <div class="metric"><div class="mi">▧</div><small>MÄHZONEN</small><strong>2 Demo-Zonen</strong></div>
-  <div class="metric"><div class="mi">⊘</div><small>SPERRZONEN</small><strong>1 Demo-Zone</strong></div>
+ <div class="card">
+  <h3>Gartenzonen</h3>
+  <button class="zoneBtn active" onclick="selectZone(this)">Hauptfläche</button>
+  <button class="zoneBtn" onclick="selectZone(this)">Nordseite</button>
+  <button class="zoneBtn" onclick="selectZone(this)">Obstgarten</button>
+  <button class="zoneBtn" onclick="selectZone(this)">Sperrzone</button>
+  <p>Die Zonen sind beispielhaft. Eine echte Bearbeitung deines Grundstücks folgt später.</p>
  </div>
 </section>
 
 <section class="page" id="copilot">
- <div class="kicker">INTELLIGENTE GARTENPFLEGE</div>
- <h1>AI Copilot</h1>
- <p class="subtitle">Dein digitaler Gartenassistent.</p>
+ <div class="eyebrow">DEIN GARTENASSISTENT</div><h1>AI Copilot</h1>
+ <div class="subtitle">Fragen rund um Mäher und Garten</div>
  <div class="card">
-  <div class="live">✧ AUTOMOWER+ AI <span class="demo">VORSCHAU</span></div>
-  <div class="chat" id="chat" style="margin-top:13px">
-   <div class="bubble">Hallo! Ich unterstütze dich bei Fehlerdiagnose, Mähplanung und Wartung. Was möchtest du wissen?</div>
+  <div class="aiMessage"><b>✦ Automower+ AI</b><br>
+   Hallo! Ich bin dein Gartenassistent. Was möchtest du wissen?
   </div>
-  <div class="quick">
-   <button onclick="ask('Wie kann ich die Mähzeit optimieren?')">Mähzeit optimieren</button>
-   <button onclick="ask('Was bedeutet ein Satellitenfehler?')">Satellitenfehler</button>
-   <button onclick="ask('Wann müssen die Messer gewechselt werden?')">Messerwechsel</button>
-   <button onclick="ask('Was soll ich bei Regen tun?')">Regenplanung</button>
+  <div id="chat"></div>
+  <div style="margin-top:12px">
+   <button class="prompt" onclick="ask('Wann sollte mein Mäher mähen?')">Mähzeit planen</button>
+   <button class="prompt" onclick="ask('Was tun bei einem GPS-Fehler?')">GPS-Fehler</button>
+   <button class="prompt" onclick="ask('Wann müssen die Messer gewechselt werden?')">Messer prüfen</button>
+   <button class="prompt" onclick="ask('Was passiert bei Regen?')">Regenautomatik</button>
   </div>
-  <div class="chat-input">
-   <input id="question" placeholder="Nachricht eingeben..." onkeydown="if(event.key==='Enter')sendQuestion()">
+  <div class="chatInput">
+   <input id="question" type="text" placeholder="Nachricht eingeben…">
    <button onclick="sendQuestion()">➤</button>
   </div>
-  <p class="notice">Aktuell lokale Beispielantworten. Eine echte KI-Analyse wird später über einen geschützten Dienst ergänzt.</p>
+  <p class="notice">Der Copilot nutzt derzeit vorbereitete Demo-Antworten. Eine echte KI-Anbindung ist noch nicht aktiv.</p>
  </div>
- <div class="card health-list">
-  <b>Geplante KI-Funktionen</b>
-  <div class="row"><div><b>Wetteranalyse</b><small>Wetter und Mähplan auswerten</small></div><span class="good">Geplant</span></div>
-  <div class="row"><div><b>Fehlerdiagnose</b><small>Gerätestatus und Fehlercodes prüfen</small></div><span class="good">Geplant</span></div>
-  <div class="row"><div><b>Rasenanalyse</b><small>Wachstum und Mähbedarf erkennen</small></div><span class="good">Geplant</span></div>
-  <div class="row"><div><b>Wartung</b><small>Service und Messerwechsel planen</small></div><span class="good">Geplant</span></div>
+ <div class="card">
+  <h3>KI-Analyse · Beispiel</h3>
+  <div class="setting"><span>Rasenwachstum</span><b style="color:var(--green)">Gut</b></div>
+  <div class="setting"><span>Wetterrisiko</span><b style="color:var(--yellow)">Prüfen</b></div>
+  <div class="setting"><span>Messerwartung</span><b>Beobachten</b></div>
  </div>
 </section>
 
 <section class="page" id="history">
- <div class="kicker">DATEN & AUSWERTUNG</div>
- <h1>Mähhistorie</h1>
- <p class="subtitle">Betriebs- und Gartendaten im Überblick.</p>
- <div class="metrics">
-  <div class="metric"><div class="mi">▧</div><small>FLÄCHE</small><strong>624 m²</strong><em>Demo</em></div>
-  <div class="metric"><div class="mi">◷</div><small>LAUFZEIT</small><strong>18 h</strong><em>Demo</em></div>
-  <div class="metric"><div class="mi">ϟ</div><small>ENERGIE</small><strong>0,65 kWh</strong><em>Demo</em></div>
-  <div class="metric"><div class="mi">♧</div><small>CO₂</small><strong>1,2 kg</strong><em>Demo</em></div>
+ <div class="eyebrow">DATEN & WARTUNG</div><h1>Historie</h1>
+ <div class="subtitle">Mähfahrten, Verbrauch und Wartung</div>
+ <div class="grid2">
+  <div class="card"><h3>Heute gemäht</h3><div class="miniMetric">624 <small>m²</small></div><p>Beispielwert</p></div>
+  <div class="card"><h3>Arbeitszeit</h3><div class="miniMetric">2:14 <small>h</small></div><p>Beispielwert</p></div>
+  <div class="card"><h3>Energie</h3><div class="miniMetric">0,65 <small>kWh</small></div><p>Beispielwert</p></div>
+  <div class="card"><h3>CO₂-Ersparnis</h3><div class="miniMetric">1,2 <small>kg</small></div><p>Beispielwert</p></div>
  </div>
- <div class="card">
-  <b>Mähaktivität · Beispielverlauf</b>
-  <div class="chart"><svg viewBox="0 0 340 90" preserveAspectRatio="none">
-   <path d="M0 75L30 60L60 66L90 38L120 48L150 30L180 43L210 22L240 34L270 14L300 26L340 8"
-    fill="none" stroke="#69d87b" stroke-width="2.5"/>
-   <path d="M0 75L30 60L60 66L90 38L120 48L150 30L180 43L210 22L240 34L270 14L300 26L340 8L340 90L0 90Z"
-    fill="#62dc75" opacity=".1"/>
-  </svg></div>
-  <p class="notice">Beispielgrafik – echte Verlaufsdaten folgen nach Geräteanbindung.</p>
+ <div class="card"><h3>Wartungsübersicht</h3>
+  <div class="setting"><span>Messerklingen<small>Regelmäßig kontrollieren</small></span><b>Prüfen</b></div>
+  <div class="setting"><span>Räder<small>Reinigung und Kontrolle</small></span><b>OK · Demo</b></div>
+  <div class="setting"><span>Gehäuse<small>Auf Grasreste prüfen</small></span><b>OK · Demo</b></div>
+  <div class="setting"><span>Akku<small>Gesundheit prüfen</small></span><b>Gut · Demo</b></div>
  </div>
- <div class="card" id="activityLog"><b>App-Aktivitäten</b><p class="notice">Hier erscheinen später Mähvorgänge, Meldungen und Wartungsereignisse.</p></div>
 </section>
 
 <section class="page" id="more">
- <div class="kicker">WEITERE FUNKTIONEN</div>
- <h1>Mehr entdecken</h1>
- <p class="subtitle">Kamera, Wartung und Geräteeinstellungen.</p>
+ <div class="eyebrow">SYSTEM & GERÄT</div><h1>Einstellungen</h1>
+ <div class="subtitle">Deine Automower-Konfiguration</div>
  <div class="card">
-  <div class="live">▣ KAMERA LIVE <span class="demo">ZUGRIFF OFFEN</span></div>
-  <div class="camera-box" style="margin-top:10px">
-   <div style="text-align:center"><b>▣</b><p style="font-size:10px;color:var(--muted)">Noch kein Kamerastream verfügbar</p></div>
-  </div>
-  <p class="notice">Die originale Mäherkamera ist nur nutzbar, wenn Husqvarna eine unterstützte Zugriffsschnittstelle bereitstellt.</p>
- </div>
- <div class="card health-list">
-  <b>Roboter-Gesundheit</b>
-  <div class="row"><div><b>Akku</b><small>Ladezustand und Kapazität</small></div><span class="good">Demo</span></div>
-  <div class="row"><div><b>Messer</b><small>Verschleiß und Wechselintervall</small></div><span class="good">Prüfen</span></div>
-  <div class="row"><div><b>Motoren</b><small>Antrieb und Messermotor</small></div><span class="good">Offen</span></div>
-  <div class="row"><div><b>Räder</b><small>Traktion und Verschleiß</small></div><span class="good">Offen</span></div>
-  <div class="row"><div><b>GPS</b><small>Satellitenempfang</small></div><span class="good">Offen</span></div>
+  <div class="setting"><span>Mähername<small>Persönliche Bezeichnung</small></span><input id="nameInput" type="text" value="Rocky"></div>
+  <div class="setting"><span>Modell<small>Dein Automower-Modell</small></span><input id="modelInput" type="text" value="Automower 450X"></div>
+  <div class="setting"><span>Gartenname</span><input id="gardenInput" type="text" value="Mein Garten"></div>
+  <button class="zoneBtn active" onclick="saveSettings()">Einstellungen speichern</button>
  </div>
  <div class="card">
-  <b>Geräteprofil</b>
-  <label class="field-label">Name des Mähroboters</label><input class="field" id="deviceName" value="Rocky">
-  <label class="field-label">Modell</label><input class="field" id="deviceModel" placeholder="Modell später eintragen">
-  <label class="field-label">Gartenname</label><input class="field" id="gardenName" placeholder="Mein Garten">
-  <button class="save" onclick="saveSettings()">ÄNDERUNGEN SPEICHERN</button>
+  <h3>Automatische Funktionen · Vorschau</h3>
+  <div class="setting"><span>Bei Regen zurückfahren<small>Später mit Wetterdaten</small></span><input type="checkbox" checked></div>
+  <div class="setting"><span>Frostschutz<small>Später mit Wetterdaten</small></span><input type="checkbox" checked></div>
+  <div class="setting"><span>Wartungshinweise</span><input type="checkbox" checked></div>
  </div>
- <div class="card settings-list">
-  <b>Automatisierung</b>
-  <div class="row"><div><b>Regenpause</b><small>Bei Regen eine Mähpause vorschlagen</small></div><input type="checkbox" id="rainSetting"></div>
-  <div class="row"><div><b>Wartungshinweise</b><small>Service-Erinnerungen anzeigen</small></div><input type="checkbox" id="serviceSetting" checked></div>
+ <div class="card">
+  <h3>Kamera Live</h3>
+  <div class="camera"><div><div class="lens">📷</div><span>Kamera noch nicht verbunden</span></div><div class="liveTag">VORSCHAU</div></div>
+  <p>Ob die Kamera deines Mähers genutzt werden kann, hängt vom Modell und der verfügbaren Herstellerschnittstelle ab.</p>
  </div>
- <p class="notice">Automower+ AI · Version 6.0 · Private Projektvorschau</p>
+ <p class="notice">Automower+ AI · Version 7.0 · Design-Demo. Es besteht noch keine Verbindung zu Husqvarna. Start-, Pause- und Parktasten verändern nur die Demo-Anzeige.</p>
 </section>
 </main>
-
-<nav>
- <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span class="ni">⌂</span>Dashboard</button>
- <button data-page="map" onclick="showPage('map')"><span class="ni">▦</span>Karte</button>
- <button data-page="copilot" onclick="showPage('copilot')"><span class="ni">✧</span>AI Copilot</button>
- <button data-page="history" onclick="showPage('history')"><span class="ni">▥</span>Historie</button>
- <button data-page="more" onclick="showPage('more')"><span class="ni">•••</span>Mehr</button>
-</nav>
-<div class="toast" id="toast"></div>
 </div>
 
+<nav>
+ <button class="active" data-page="dashboard" onclick="showPage(this)"><span>⌂</span>Dashboard</button>
+ <button data-page="map" onclick="showPage(this)"><span>▧</span>Karte</button>
+ <button data-page="copilot" onclick="showPage(this)"><span>✧</span>AI Copilot</button>
+ <button data-page="history" onclick="showPage(this)"><span>▥</span>Historie</button>
+ <button data-page="more" onclick="showPage(this)"><span>⚙</span>Mehr</button>
+</nav>
+
 <script>
-const pages=['dashboard','map','copilot','history','more'];
-function showPage(id){
- pages.forEach(p=>document.getElementById(p).classList.toggle('active',p===id));
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+function showPage(button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(button.dataset.page).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
  window.scrollTo({top:0,behavior:'smooth'});
 }
-function toast(msg){
- const t=document.getElementById('toast');
- t.textContent=msg;t.style.display='block';
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>t.style.display='none',2600);
-}
-function log(msg){
- try{
-  let a=JSON.parse(localStorage.getItem('am6logs')||'[]');
-  a.unshift({msg,time:new Date().toLocaleString('de-DE')});
-  localStorage.setItem('am6logs',JSON.stringify(a.slice(0,12)));
-  renderLogs();
- }catch(e){}
-}
-function esc(s){
- return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-function renderLogs(){
- try{
-  let a=JSON.parse(localStorage.getItem('am6logs')||'[]');
-  document.getElementById('activityLog').innerHTML='<b>App-Aktivitäten</b>'+
-   (a.length?a.map(x=>'<div class="row"><div><b>'+esc(x.msg)+'</b><small>'+esc(x.time)+'</small></div></div>').join(''):'<p class="notice">Noch keine Aktivitäten.</p>');
- }catch(e){}
-}
 function mowerAction(action){
- let s=document.getElementById('mowerStatus');
- if(action==='start')s.textContent='DEMO: MÄHT';
- if(action==='pause')s.textContent='DEMO: PAUSE';
- if(action==='park')s.textContent='DEMO: PARKEN';
- log('Demo-Aktion: '+action);
- toast('Demo-Aktion – kein echter Mäher verbunden.');
+ alert('Demo-Modus: "'+action+'" wurde ausgewählt. Der echte Mäher ist noch nicht verbunden.');
+}
+function selectZone(button){
+ document.querySelectorAll('.zoneBtn').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
 }
 function saveSettings(){
- let name=document.getElementById('deviceName').value.trim()||'Mein Automower';
- let model=document.getElementById('deviceModel').value;
- let garden=document.getElementById('gardenName').value;
- try{localStorage.setItem('am6settings',JSON.stringify({name,model,garden}));}catch(e){}
- document.getElementById('topName').textContent=name;
+ const name=document.getElementById('nameInput').value.trim()||'Rocky';
+ const model=document.getElementById('modelInput').value.trim();
+ const garden=document.getElementById('gardenInput').value.trim();
+ localStorage.setItem('automowerSettings',JSON.stringify({name,model,garden}));
  document.getElementById('heroName').textContent=name;
- log('Geräteprofil gespeichert');
- toast('Einstellungen gespeichert');
+ alert('Einstellungen wurden auf diesem Gerät gespeichert.');
 }
 function loadSettings(){
  try{
-  let s=JSON.parse(localStorage.getItem('am6settings')||'{}');
-  if(s.name){deviceName.value=s.name;topName.textContent=s.name;heroName.textContent=s.name;}
-  if(s.model)deviceModel.value=s.model;
-  if(s.garden)gardenName.value=s.garden;
-  rainSetting.checked=localStorage.getItem('am6rain')==='true';
-  serviceSetting.checked=localStorage.getItem('am6service')!=='false';
-  rainSetting.addEventListener('change',()=>localStorage.setItem('am6rain',rainSetting.checked));
-  serviceSetting.addEventListener('change',()=>localStorage.setItem('am6service',serviceSetting.checked));
+  const s=JSON.parse(localStorage.getItem('automowerSettings')||'{}');
+  if(s.name){document.getElementById('nameInput').value=s.name;document.getElementById('heroName').textContent=s.name;}
+  if(s.model)document.getElementById('modelInput').value=s.model;
+  if(s.garden)document.getElementById('gardenInput').value=s.garden;
  }catch(e){}
- renderLogs();
 }
-function addBubble(text,type){
- let b=document.createElement('div');
- b.className='bubble'+(type==='user'?' user':'');
- b.textContent=text;
- document.getElementById('chat').appendChild(b);
- document.getElementById('chat').scrollTop=99999;
+function ask(q){
+ document.getElementById('question').value=q;sendQuestion();
 }
-function ask(q){document.getElementById('question').value=q;sendQuestion();}
 function sendQuestion(){
- let input=document.getElementById('question'),q=input.value.trim();
- if(!q)return;
- addBubble(q,'user');input.value='';
- let t=q.toLowerCase(),a='Für eine genaue Diagnose benötigen wir später die echten Gerätedaten und gegebenenfalls den Fehlercode.';
- if(t.includes('satellit'))a='Prüfe zunächst freie Sicht zum Himmel, den Standort der Ladestation und mögliche Hindernisse. Eine echte Diagnose benötigt später den GPS-Status deines Mähers.';
- else if(t.includes('regen'))a='Bei Regen kann eine Pause sinnvoll sein. Wir möchten später Wetterdaten und die Gerätesteuerung verbinden, damit Automower+ AI passende Vorschläge machen kann.';
- else if(t.includes('messer'))a='Kontrolliere die Messer regelmäßig auf Verschleiß und Beschädigung. Das Wechselintervall hängt von Nutzung und Rasenbedingungen ab.';
- else if(t.includes('mähzeit'))a='Eine intelligente Mähplanung sollte Wetter, Rasenwachstum, Bodenfeuchtigkeit und verfügbare Betriebszeiten berücksichtigen.';
- setTimeout(()=>addBubble(a,'bot'),250);
+ const input=document.getElementById('question');
+ const q=input.value.trim();if(!q)return;
+ const chat=document.getElementById('chat');
+ const user=document.createElement('div');
+ user.className='aiMessage';user.style.marginTop='10px';
+ user.textContent='Du: '+q;chat.appendChild(user);
+ const low=q.toLowerCase();let answer='Ich kann dir bei Mähplanung, Wartung, Wetter und Fehlersuche helfen. Diese Antwort ist eine Demo.';
+ if(low.includes('gps'))answer='Bei einem GPS-Fehler prüfe zunächst den Satellitenempfang und mögliche Abschattungen. Stelle sicher, dass der Mäher freie Sicht zum Himmel hat. Die genaue Maßnahme hängt vom Modell und Fehlercode ab.';
+ else if(low.includes('regen')||low.includes('wetter'))answer='Bei Regen kann es sinnvoll sein, die Mähfahrt zu verschieben. Eine automatische Rückkehr ist hier noch nicht aktiv und benötigt Wetterdaten sowie eine unterstützte Mähersteuerung.';
+ else if(low.includes('messer'))answer='Kontrolliere die Klingen regelmäßig auf Verschleiß und Beschädigung. Wechselintervalle hängen von Nutzung, Fläche und Grasbedingungen ab.';
+ else if(low.includes('mähzeit')||low.includes('mähen'))answer='Die beste Mähzeit hängt von Wetter, Graswachstum und Bodenfeuchtigkeit ab. Vermeide möglichst nassen Rasen und starke Hitze.';
+ const bot=document.createElement('div');bot.className='aiMessage';bot.style.marginTop='10px';
+ bot.innerHTML='<b>✦ Automower+ AI</b><br>'+answer;
+ chat.appendChild(bot);input.value='';chat.scrollIntoView({behavior:'smooth',block:'end'});
 }
-loadSettings();
+function mapZoom(direction){
+ const svg=document.querySelector('#map .mapCanvas svg');
+ const current=Number(svg.dataset.zoom||1);
+ const next=Math.max(1,Math.min(1.5,current+direction*.1));
+ svg.dataset.zoom=next;
+ svg.style.transform='scale('+next+')';
+}
+(function(){
+ const h=new Date().getHours();
+ document.getElementById('greeting').textContent=h<11?'Guten Morgen!':h<18?'Guten Tag!':'Guten Abend!';
+ loadSettings();
+})();
 </script>
 </body>
 </html>
